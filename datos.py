@@ -1,4 +1,4 @@
-# datos.py: lee un archivo CSV de la carpeta de la app.
+# datos.py: lee un archivo CSV de la carpeta bases_de_datos.
 # cargar(nombre) regresa una lista con una fila por renglón del archivo.
 # Cada fila es un diccionario: fila["nombre_de_columna"] da el valor de esa columna.
 # Las columnas con puros números llegan como números; las celdas vacías llegan como None.
@@ -36,10 +36,14 @@ def convertir(valor, tipo):
 def cargar(nombre):
     if nombre == "":
         raise ValueError("Falta el nombre del archivo: en logica.py, ARCHIVO debe tener el nombre del CSV de la base de datos que te fue asignada.")
-    # El archivo está en la misma carpeta que datos.py
-    ruta = os.path.join(os.path.dirname(__file__), nombre)
+    # El archivo se busca en la carpeta bases_de_datos y, si no está ahí,
+    # en la misma carpeta que datos.py
+    carpeta = os.path.dirname(__file__)
+    ruta = os.path.join(carpeta, "bases_de_datos", nombre)
     if not os.path.isfile(ruta):
-        raise FileNotFoundError("No hay un archivo llamado " + nombre + " en la carpeta de la app.")
+        ruta = os.path.join(carpeta, nombre)
+    if not os.path.isfile(ruta):
+        raise FileNotFoundError("No hay un archivo llamado " + nombre + " en la carpeta bases_de_datos de la app.")
     archivo = open(ruta, encoding="utf-8")
     columnas = archivo.readline().strip().split(",")
     renglones = []

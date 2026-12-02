@@ -30,7 +30,7 @@ ESTILOS = """
 .d-caja{border-radius:20px;padding:24px 28px 26px;
   background:linear-gradient(135deg,rgba(56,189,248,.22) 0%,rgba(56,189,248,.07) 55%,rgba(56,189,248,.03) 100%);
   border:1px solid rgba(56,189,248,.45)}
-.d-caja .d-valor{font-family:'Sora',sans-serif;font-size:44px;font-weight:700;color:#38bdf8;line-height:1.05;margin:8px 0 10px}
+.d-caja .d-valor{font-family:'Sora',sans-serif;font-size:44px;font-weight:700;color:#38bdf8;line-height:1.05;margin:8px 0 0}
 .d-caja .d-texto{font-size:16.5px;color:#e6edf7;line-height:1.5;text-wrap:pretty}
 .d-seccion{font-family:'Sora',sans-serif;font-size:19px;font-weight:600;color:#fff;line-height:1.3;margin:0 0 4px}
 .d-pasos .d-seccion{margin-bottom:18px}
@@ -64,7 +64,7 @@ def persona(nombre, rol, contexto, decision):
     )
 
 
-def encabezado(etiqueta, pregunta, valor, texto):
+def encabezado(etiqueta, pregunta, valor):
     # Arriba de cada pregunta: la etiqueta, la pregunta y la caja con la respuesta.
     st.html(
         f'<div class="d-eyebrow">{html.escape(etiqueta)}</div>'
@@ -72,21 +72,19 @@ def encabezado(etiqueta, pregunta, valor, texto):
         '<div class="d-caja">'
         '<div class="d-eyebrow">Respuesta</div>'
         f'<div class="d-valor">{html.escape(valor)}</div>'
-        f'<div class="d-texto">{html.escape(texto)}</div>'
         '</div>'
     )
     st.space("small")
 
 
 def como_se_calculo(pasos):
-    # Los pasos del cálculo, numerados.
-    # pasos es una lista de listas [título, explicación], una por paso.
+    # Los pasos del cálculo, numerados. pasos es una lista de textos, uno por paso.
     filas = ""
     for i in range(len(pasos)):
         filas = filas + (
             '<div class="d-paso">'
             f'<div class="d-num">{i + 1}</div>'
-            f'<div><div class="d-t">{html.escape(pasos[i][0])}</div><div class="d-d">{html.escape(pasos[i][1])}</div></div>'
+            f'<div><div class="d-t">{html.escape(pasos[i])}</div></div>'
             '</div>'
         )
     st.html(f'<div class="d-pasos"><div class="d-seccion">Cómo se calculó</div>{filas}</div>')
